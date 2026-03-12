@@ -15,11 +15,46 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Create admin user
+        User::factory()->create([
+            'name' => 'Admin HarvestHero',
+            'email' => 'admin@harvesthero.id',
+            'password' => bcrypt('password'),
+            'role' => 'admin',
+        ]);
+
+        // Create donator users
+        User::factory()->create([
+            'name' => 'Hotel Santika Jakarta',
+            'email' => 'x',
+            'password' => bcrypt('password'),
+            'role' => 'donator',
+        ]);
 
         User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            'name' => 'Restoran Sederhana',
+            'email' => 'sederhana@resto.com',
+            'password' => bcrypt('password'),
+            'role' => 'donator',
+        ]);
+
+        User::factory()->create([
+            'name' => 'Grand Ballroom Hotel Mulia',
+            'email' => 'mulia@hotel.com',
+            'password' => bcrypt('password'),
+            'role' => 'donator',
+        ]);
+
+        User::factory()->create([
+            'name' => 'Bakery House Kemang',
+            'email' => 'bakery@kemang.com',
+            'password' => bcrypt('password'),
+            'role' => 'donator',
+        ]);
+
+        // Seed food donations
+        $this->call([
+            FoodDonationSeeder::class,
         ]);
     }
 }
